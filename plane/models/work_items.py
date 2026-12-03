@@ -485,41 +485,45 @@ class RemoveWorkItemRelation(BaseModel):
 
 
 class WorkItemRelationResponse(BaseModel):
-    """Response model for work item relations."""
+    """Response model for work item relations.
+
+    Plane returns each related work item as an object (see `WorkItemRelation`);
+    older servers returned bare work item ids, which are still accepted.
+    """
 
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
-    blocking: list[str] = Field(
-        ...,
-        description="List of issue IDs that are blocking this issue",
+    blocking: list[WorkItemRelation | str] = Field(
+        default_factory=list,
+        description="The work items that are blocking this item",
     )
-    blocked_by: list[str] = Field(
-        ...,
-        description="List of issue IDs that this issue is blocked by",
+    blocked_by: list[WorkItemRelation | str] = Field(
+        default_factory=list,
+        description="The work items that this item is blocked by",
     )
-    duplicate: list[str] = Field(
-        ...,
-        description="List of issue IDs that are duplicates of this issue",
+    duplicate: list[WorkItemRelation | str] = Field(
+        default_factory=list,
+        description="The work items that are duplicates of this item",
     )
-    relates_to: list[str] = Field(
-        ...,
-        description="List of issue IDs that relate to this issue",
+    relates_to: list[WorkItemRelation | str] = Field(
+        default_factory=list,
+        description="The work items that relate to this item",
     )
-    start_after: list[str] = Field(
-        ...,
-        description="List of issue IDs that start after this issue",
+    start_after: list[WorkItemRelation | str] = Field(
+        default_factory=list,
+        description="The work items that start after this item",
     )
-    start_before: list[str] = Field(
-        ...,
-        description="List of issue IDs that start before this issue",
+    start_before: list[WorkItemRelation | str] = Field(
+        default_factory=list,
+        description="The work items that start before this item",
     )
-    finish_after: list[str] = Field(
-        ...,
-        description="List of issue IDs that finish after this issue",
+    finish_after: list[WorkItemRelation | str] = Field(
+        default_factory=list,
+        description="The work items that finish after this item",
     )
-    finish_before: list[str] = Field(
-        ...,
-        description="List of issue IDs that finish before this issue",
+    finish_before: list[WorkItemRelation | str] = Field(
+        default_factory=list,
+        description="The work items that finish before this item",
     )
 
 
