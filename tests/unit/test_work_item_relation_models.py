@@ -4,19 +4,14 @@ from plane.models.work_items import WorkItemRelation, WorkItemRelationResponse
 
 
 def test_relations_response_accepts_related_work_item_objects() -> None:
-    """Plane returns each related work item as an object, not a bare id."""
+    """Plane returns each related work item as {project_id, issue_id}, not a bare id."""
     response = WorkItemRelationResponse.model_validate(
         {
             "blocking": [],
             "blocked_by": [
                 {
-                    "id": "54fac4c0-4100-4f10-b828-c82657744e3d",
                     "project_id": "cd5a936c-a2f4-410f-a365-27997dec4493",
-                    "sequence_id": 11,
-                    "relation_type": "blocked_by",
-                    "name": "Blocker",
-                    "state_id": "45343401-5976-47fb-9aa7-32d69f3cc0b3",
-                    "priority": "none",
+                    "issue_id": "54fac4c0-4100-4f10-b828-c82657744e3d",
                 }
             ],
             "duplicate": [],
@@ -30,8 +25,8 @@ def test_relations_response_accepts_related_work_item_objects() -> None:
 
     blocker = response.blocked_by[0]
     assert isinstance(blocker, WorkItemRelation)
-    assert blocker.id == "54fac4c0-4100-4f10-b828-c82657744e3d"
-    assert blocker.sequence_id == 11
+    assert blocker.issue_id == "54fac4c0-4100-4f10-b828-c82657744e3d"
+    assert blocker.project_id == "cd5a936c-a2f4-410f-a365-27997dec4493"
     assert response.blocking == []
 
 

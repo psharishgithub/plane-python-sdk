@@ -439,11 +439,16 @@ class UpdateWorkItemAttachment(BaseModel):
 
 
 class WorkItemRelation(BaseModel):
-    """Work item relation model."""
+    """Work item relation model.
+
+    The relations list endpoint returns only `project_id` and `issue_id` (the
+    related work item's id); the other fields are filled where a server sends them.
+    """
 
     model_config = ConfigDict(extra="allow", populate_by_name=True)
 
     id: str | None = None
+    issue_id: str | None = None
     project_id: str | None = None
     sequence_id: int | None = None
     relation_type: str | None = None
@@ -487,8 +492,8 @@ class RemoveWorkItemRelation(BaseModel):
 class WorkItemRelationResponse(BaseModel):
     """Response model for work item relations.
 
-    Plane returns each related work item as an object (see `WorkItemRelation`);
-    older servers returned bare work item ids, which are still accepted.
+    Plane returns each related work item as an object (see `WorkItemRelation`;
+    the related item's id is in `issue_id`); bare work item ids are also accepted.
     """
 
     model_config = ConfigDict(extra="allow", populate_by_name=True)
